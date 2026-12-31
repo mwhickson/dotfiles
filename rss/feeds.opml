@@ -6,27 +6,29 @@
     </head>
     <body>
         <outline text="All" title="All">
-            <outline type="rss" text="Community Press" title="Community Press" xmlUrl="https://www.communitypress.ca/feed" htmlUrl="https://www.communitypress.ca"/>
+            <outline type="rss" text="Belleville Intelligencer" title="Belleville Intelligencer" xmlUrl="https://www.communitypress.ca/feed" htmlUrl="https://www.intelligencer.ca"/>
             <outline type="rss" text="OMG! Ubuntu!" title="OMG! Ubuntu!" xmlUrl="http://feeds.feedburner.com/d0od" htmlUrl="https://www.omgubuntu.co.uk/"/>
-            <outline type="rss" text="Quinte News" title="Quinte News" xmlUrl="http://www.quintenews.com/feed/" htmlUrl="https://www.quintenews.com"/>
+            <outline type="rss" text="Quinte News" title="Quinte News" xmlUrl="http://www.quintenews.com/feed/" htmlUrl="https://www.quintenews.com/feed/"/>
             <outline type="rss" text="Blog – Hackaday" title="Blog – Hackaday" xmlUrl="https://hackaday.com/blog/feed/" htmlUrl="https://hackaday.com"/>
             <outline type="rss" text="Polygon" title="Polygon" xmlUrl="http://www.polygon.com/rss/index.xml" htmlUrl="https://www.polygon.com"/>
-            <outline type="rss" text="The Register - Software" title="The Register - Software" xmlUrl="https://www.theregister.com/software/headlines.atom" htmlUrl="https://www.theregister.com/software/"/>
+            <outline type="rss" text="www.theregister.com - Articles" title="www.theregister.com - Articles" xmlUrl="https://www.theregister.com/software/headlines.atom" htmlUrl="https://www.theregister.com"/>
             <outline type="rss" text="CTV News - Toronto" title="CTV News - Toronto" xmlUrl="http://toronto.ctvnews.ca/rss/ctv-news-toronto-1.822319" htmlUrl="https://toronto.ctvnews.ca/rss/ctv-news-toronto-1.822319"/>
-            <outline type="rss" text="The Register - Security" title="The Register - Security" xmlUrl="https://www.theregister.com/security/headlines.atom" htmlUrl="https://www.theregister.com/security/"/>
+            <outline type="rss" text="www.theregister.com - Articles" title="www.theregister.com - Articles" xmlUrl="https://www.theregister.com/security/headlines.atom" htmlUrl="https://www.theregister.com"/>
             <outline type="rss" text="QNetNews.ca" title="QNetNews.ca" xmlUrl="http://www.qnetnews.ca/?feed=rss2" htmlUrl="https://www.qnetnews.ca"/>
             <outline type="rss" text="Belleville Intelligencer" title="Belleville Intelligencer" xmlUrl="http://www.intelligencer.ca/rss.xml" htmlUrl="https://www.intelligencer.ca"/>
+            <outline type="rss" text="The Mainichi" title="The Mainichi" xmlUrl="https://mainichi.jp/rss/etc/english_latest.rss" htmlUrl="https://mainichi.jp/english/"/>
             <outline type="rss" text="OMG! Linux" title="OMG! Linux" xmlUrl="https://www.omglinux.com/feed/" htmlUrl="https://www.omglinux.com/"/>
-            <outline type="rss" text="Planet Interactive Fiction" title="Planet Interactive Fiction" xmlUrl="http://wordeology.com/planet-if/atom.xml" htmlUrl="https://planet-if.com/"/>
-            <outline type="rss" text="Ars Technica - All content" title="Ars Technica - All content" xmlUrl="http://feeds.arstechnica.com/arstechnica/index/" htmlUrl="https://arstechnica.com"/>
-            <outline type="rss" text="The Register - Offbeat" title="The Register - Offbeat" xmlUrl="https://www.theregister.com/offbeat/headlines.atom" htmlUrl="https://www.theregister.com/offbeat/"/>
+            <outline type="rss" text="Science News" title="Science News" xmlUrl="https://www.sciencenews.org/feed" htmlUrl="https://www.sciencenews.org"/>
+            <outline type="rss" text="Ars Technica" title="Ars Technica" xmlUrl="http://feeds.arstechnica.com/arstechnica/index/" htmlUrl="https://arstechnica.com"/>
+            <outline type="rss" text="www.theregister.com - Articles" title="www.theregister.com - Articles" xmlUrl="https://www.theregister.com/offbeat/headlines.atom" htmlUrl="https://www.theregister.com"/>
+            <outline type="rss" text="Japan Wire by Kyodo News" title="Japan Wire by Kyodo News" xmlUrl="https://english.kyodonews.net/list/feed/rss4kyodonews-fzone" htmlUrl="https://english.kyodonews.net/"/>
+            <outline type="rss" text="The Japan News" title="The Japan News" xmlUrl="https://japannews.yomiuri.co.jp/feed/" htmlUrl="https://japannews.yomiuri.co.jp"/>
             <outline type="rss" text="MobileSyrup" title="MobileSyrup" xmlUrl="http://mobilesyrup.com/feed/" htmlUrl="https://mobilesyrup.com/"/>
-            <outline type="rss" text="Gizmodo" title="Gizmodo" xmlUrl="https://gizmodo.com/rss" htmlUrl="https://gizmodo.com/"/>
+            <outline type="rss" text="HackerNoon" title="HackerNoon" xmlUrl="https://hackernoon.com/feed" htmlUrl="https://hackernoon.com"/>
             <outline type="rss" text="OSnews" title="OSnews" xmlUrl="http://www.osnews.com/files/recent.xml" htmlUrl="https://www.osnews.com"/>
-            <outline type="rss" text="The Verge" title="The Verge" xmlUrl="http://www.theverge.com/rss/full.xml" htmlUrl="https://www.theverge.com"/>
             <outline type="rss" text="BLABBERMOUTH.NET RSS Feed" title="BLABBERMOUTH.NET RSS Feed" xmlUrl="https://www.blabbermouth.net/feed" htmlUrl="https://blabbermouth.net/feed"/>
             <outline type="rss" text="CBC | Top Stories News" title="CBC | Top Stories News" xmlUrl="http://rss.cbc.ca/lineup/topstories.xml" htmlUrl="https://www.cbc.ca/news/?cmp=rss"/>
-            <outline type="rss" text="INQUINTE.CA" title="INQUINTE.CA" xmlUrl="https://inquinte.ca/rss" htmlUrl="https://inquinte.ca"/>
+            <outline type="rss" text="InQuinte.ca" title="InQuinte.ca" xmlUrl="https://inquinte.ca/rss" htmlUrl="https://www.inquinte.ca/feed/"/>
         </outline>
     </body>
 </opml>
