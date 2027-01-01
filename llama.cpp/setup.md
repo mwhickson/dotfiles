@@ -59,6 +59,26 @@ models:
       -m /home/matthew/models/qwen3-4b-or-similar.gguf
       -c 4096
       -t 4
+
+  nanbeige-3b:
+    ttl: 300
+    cmd: |
+      /home/matthew/bin/llama.cpp/build/bin/llama-server
+      --host 127.0.0.1
+      --port ${PORT}
+      --model /home/matthew/models/Nanbeige4.3-3B-Q4_K_M.gguf
+      --load-mode mmap+mlock
+      --ctx-size 4096
+      --threads 3
+      --threads-batch 4
+      --batch-size 512
+      --ubatch-size 256
+      --flash-attn auto
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --gpu-layers 0
+      --parallel 1
+      --log-verbosity 2
 ```
 
 Run as a systemd user unit (`~/.config/systemd/user/llama-swap.service`):
@@ -97,3 +117,25 @@ curl http://127.0.0.1:8080/v1/models
 ## 6. Monitoring & Tuning
 - Watch `vmstat 1` (`si`/`so` near zero) and `htop` during real runs.
 - If thrashing: lower `-c` (`4096`), trim threads (`-t 4` or `3`), shorten `ttl`, or drop to a smaller quant.
+
+## 7. Clean Start & Config Verification (`llama-swap`)
+
+Run this after editing `config.yaml` to catch YAML indentation issues, clear any lingering `llama-server` processes, and confirm the new flags actually took effect:
+
+```bash
+# 1. Validate YAML syntax (catches tabs/indentation issues before restarting)
+python3 -c 'import yaml, sys; yaml.safe_load(open(sys.argv[1])); print("YAML OK")' \
+  /home/matthew/bin/llama-swap/config.yaml
+
+# 2. Restart llama-swap cleanly
+systemctl --user restart llama-swap
+systemctl --user status llama-swap --no-pager
+
+# 3. Confirm no stale llama-server child processes are still holding RAM
+pgrep -af llama-server || echo "No stray llama-server processes"
+
+# 4. Verify the model catalog is up
+curl -s [http://127.0.0.1:8080/v1/models](http://127.0.0.1:8080/v1/models) | jq -r '.data[].id'
+
+# 5. Check recent logs for errors or mmproj load status (after triggering a vision model)
+journalctl --user -u llama-swap -n 50 --no-pager | grep -iE 'error|warn|mmproj|clip|mtmd'

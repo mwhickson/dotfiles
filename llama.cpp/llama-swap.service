@@ -1,0 +1,14 @@
+[Unit]
+Description=llama-swap proxy
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/matthew/bin/llama-swap
+ExecStart=/home/matthew/bin/llama-swap/llama-swap -listen 127.0.0.1:8080 -config /home/matthew/bin/llama-swap/config.yaml -watch-config
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
+

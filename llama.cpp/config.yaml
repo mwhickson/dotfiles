@@ -1,0 +1,208 @@
+healthCheckTimeout: 300
+
+groups:
+  default:
+    swap: true
+    exclusive: true
+    members:
+      - qwen-14b
+      - gemma-12b
+      - bonsai-27b
+      - gemma-4b
+      - nanbeige-3b
+      - qwen-4b
+      - embeddings
+      - kobold-chat
+      - kobold-coding
+      - kobold-image
+      - kobold-music
+      - kobold-tts
+
+models:
+  qwen-14b:
+    ttl: 900
+    cmd: |
+      /home/matthew/bin/llama.cpp/build/bin/llama-server
+      --host 127.0.0.1
+      --port ${PORT}
+      --model /home/matthew/models/Qwen2.5-Coder-14B-Instruct-abliterated-Q4_K_M.gguf
+      --load-mode mmap+mlock
+      --ctx-size 8192
+      --threads 3
+      --threads-batch 3
+      --batch-size 512
+      --ubatch-size 256
+      --flash-attn auto
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --gpu-layers 0
+      --parallel 1
+      --log-verbosity 1
+
+  gemma-12b:
+    ttl: 900
+    cmd: |
+      /home/matthew/bin/llama.cpp/build/bin/llama-server
+      --host 127.0.0.1
+      --port ${PORT}
+      --model /home/matthew/models/gemma-4-12B-it-qat-UD-Q4_K_XL.gguf
+      --load-mode mmap+mlock
+      --ctx-size 8192
+      --threads 3
+      --threads-batch 3
+      --batch-size 512
+      --ubatch-size 256
+      --flash-attn auto
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --gpu-layers 0
+      --parallel 1
+      --log-verbosity 1
+
+  bonsai-27b:
+    ttl: 900
+    cmd: |
+      /home/matthew/bin/llama.cpp/build/bin/llama-server
+      --host 127.0.0.1
+      --port ${PORT}
+      --model /home/matthew/models/Bonsai-27B-Q1_0.gguf
+      --load-mode mmap+mlock
+      --ctx-size 8192
+      --threads 3
+      --threads-batch 3
+      --batch-size 512
+      --ubatch-size 256
+      --flash-attn auto
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --gpu-layers 0
+      --parallel 1
+      --log-verbosity 1
+
+  gemma-4b:
+    ttl: 300
+    cmd: |
+      /home/matthew/bin/llama.cpp/build/bin/llama-server
+      --host 127.0.0.1
+      --port ${PORT}
+      --model /home/matthew/models/gemma-3-4b-it-Q4_K_M.gguf
+      --mmproj /home/matthew/models/gemma3-4b-mmproj-q8.gguf
+      --load-mode mmap+mlock
+      --ctx-size 8192
+      --threads 3
+      --threads-batch 3
+      --batch-size 512
+      --ubatch-size 256
+      --flash-attn auto
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --gpu-layers 0
+      --parallel 1
+      --log-verbosity 1
+
+  nanbeige-3b:
+    ttl: 300
+    cmd: |
+      /home/matthew/bin/llama.cpp/build/bin/llama-server
+      --host 127.0.0.1
+      --port ${PORT}
+      --model /home/matthew/models/Nanbeige4.3-3B-Q4_K_M.gguf
+      --load-mode mmap+mlock
+      --ctx-size 4096
+      --threads 3
+      --threads-batch 3
+      --batch-size 512
+      --ubatch-size 256
+      --flash-attn auto
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --gpu-layers 0
+      --parallel 1
+      --log-verbosity 1
+
+  qwen-4b:
+    ttl: 300
+    cmd: |
+      /home/matthew/bin/llama.cpp/build/bin/llama-server
+      --host 127.0.0.1
+      --port ${PORT}
+      --model /home/matthew/models/Qwen3.5-4B-Q4_K_M.gguf
+      --mmproj /home/matthew/models/Qwen3.5-4B-mmproj-Q8_0.gguf
+      --load-mode mmap+mlock
+      --ctx-size 8192
+      --threads 3
+      --threads-batch 3
+      --batch-size 512
+      --ubatch-size 256
+      --flash-attn auto
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --gpu-layers 0
+      --parallel 1
+      --log-verbosity 1
+
+  embeddings:
+    ttl: 300
+    cmd: |
+      /home/matthew/bin/llama.cpp/build/bin/llama-server
+      --host 127.0.0.1
+      --port ${PORT}
+      --model /home/matthew/models/bge-m3-q8_0.gguf
+      --embeddings
+      --load-mode mmap+mlock
+      --ctx-size 4096
+      --threads 3
+      --threads-batch 3
+      --batch-size 512
+      --ubatch-size 256
+      --flash-attn auto
+      --cache-type-k q8_0
+      --cache-type-v q8_0
+      --gpu-layers 0
+      --parallel 1
+      --log-verbosity 1
+
+  kobold-chat:
+      ttl: 300
+      checkEndpoint: /api/extra/version
+      cmd: |
+        /home/matthew/bin/koboldcpp/koboldcpp-linux-x64-nocuda
+        --config /home/matthew/bin/koboldcpp/chat.kcpps
+        --port ${PORT}
+        --host 127.0.0.1
+
+  kobold-coding:
+      ttl: 300
+      checkEndpoint: /api/extra/version
+      cmd: |
+        /home/matthew/bin/koboldcpp/koboldcpp-linux-x64-nocuda
+        --config /home/matthew/bin/koboldcpp/coding.kcpps
+        --port ${PORT}
+        --host 127.0.0.1
+
+  kobold-image:
+      ttl: 300
+      checkEndpoint: /api/extra/version
+      cmd: |
+        /home/matthew/bin/koboldcpp/koboldcpp-linux-x64-nocuda
+        --config /home/matthew/bin/koboldcpp/image.kcpps
+        --port ${PORT}
+        --host 127.0.0.1
+
+  kobold-music:
+      ttl: 300
+      checkEndpoint: /api/extra/version
+      cmd: |
+        /home/matthew/bin/koboldcpp/koboldcpp-linux-x64-nocuda
+        --config /home/matthew/bin/koboldcpp/music.kcpps
+        --port ${PORT}
+        --host 127.0.0.1
+
+  kobold-tts:
+      ttl: 300
+      checkEndpoint: /api/extra/version
+      cmd: |
+        /home/matthew/bin/koboldcpp/koboldcpp-linux-x64-nocuda
+        --config /home/matthew/bin/koboldcpp/tts.kcpps
+        --port ${PORT}
+        --host 127.0.0.1
